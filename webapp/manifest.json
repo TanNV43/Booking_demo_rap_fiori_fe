@@ -1,0 +1,227 @@
+{
+  "_version": "1.83.1",
+  "sap.app": {
+    "id": "booking5",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.29.0",
+      "toolsId": "1ec8fa50-38c9-44d3-86a7-1606e1ad5b61"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_booking_v4_tnv43/srvd/sap/zsv_booking_tnv43/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.145.3",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "booking5.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {
+        "flexibleColumnLayout": {
+          "defaultTwoColumnLayoutType": "TwoColumnsMidExpanded",
+          "defaultThreeColumnLayoutType": "ThreeColumnsMidExpanded"
+        },
+        "routerClass": "sap.f.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "BookingSRVList",
+          "target": [
+            "BookingSRVList"
+          ]
+        },
+        {
+          "pattern": "BookingSRV({key}):?query:",
+          "name": "BookingSRVObjectPage",
+          "target": [
+            "BookingSRVList",
+            "BookingSRVObjectPage"
+          ]
+        },
+        {
+          "pattern": "BookingSRV({key})/_bookingItem({key2}):?query:",
+          "name": "BookingItemSRVObjectPage",
+          "target": [
+            "BookingSRVList",
+            "BookingSRVObjectPage",
+            "BookingItemSRVObjectPage"
+          ]
+        }
+      ],
+      "targets": {
+        "BookingSRVList": {
+          "type": "Component",
+          "id": "BookingSRVList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/BookingSRV",
+              "variantManagement": "Page",
+              "navigation": {
+                "BookingSRV": {
+                  "detail": {
+                    "route": "BookingSRVObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "GridTable"
+                  },
+                  "columns": {
+                    "DataField::CustomerId": {
+                      "width": "150px"
+                    },
+                    "DataFieldForAnnotation::DataPoint::CustomerRating": {
+                      "width": "150px"
+                    },
+                    "DataField::OverallStatus": {
+                      "width": "120px"
+                    },
+                    "DataFieldForAnnotation::DataPoint::CompletionPct": {
+                      "width": "120px"
+                    },
+                    "DataField::CustomerName": {
+                      "width": "180px"
+                    },
+                    "DataField::TotalPrice": {
+                      "width": "180px"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "controlAggregation": "beginColumnPages",
+          "contextPattern": ""
+        },
+        "BookingSRVObjectPage": {
+          "type": "Component",
+          "id": "BookingSRVObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/BookingSRV",
+              "navigation": {
+                "_bookingItem": {
+                  "detail": {
+                    "route": "BookingItemSRVObjectPage"
+                  }
+                }
+              }
+            }
+          },
+          "controlAggregation": "midColumnPages",
+          "contextPattern": "/BookingSRV({key})"
+        },
+        "BookingItemSRVObjectPage": {
+          "type": "Component",
+          "id": "BookingItemSRVObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/BookingSRV/_bookingItem"
+            }
+          },
+          "controlAggregation": "endColumnPages",
+          "contextPattern": "/BookingSRV({key})/_bookingItem({key2})"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "sap.fe.templates.RootContainer.view.Fcl",
+      "type": "XML",
+      "async": true,
+      "id": "appRootView"
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}
